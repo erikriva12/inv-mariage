@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview Template — Undangan Pernikahan Digital</title>
+<meta name="description" content="Landing page untuk melihat pratinjau template undangan pernikahan digital.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          linen:  '#F9F6F0',
+          paper:  '#F2EDE4',
+          sage:   '#4A5D4E',
+          'sage-2': '#7A8F7B',
+          olive:  '#2C3930',
+          gold:   '#C5A880',
+          terracotta: '#C08A6E'
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #F2EDE4; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cfc7ba; border-radius: 999px; }
+
+  .fade-up { animation: fadeUp .7s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .d1{animation-delay:.05s} .d2{animation-delay:.15s} .d3{animation-delay:.25s} .d4{animation-delay:.35s}
+
+  /* Bingkai ponsel */
+  .device {
+    background: linear-gradient(160deg, #3a4a3e 0%, #2C3930 55%, #22301f 100%);
+    box-shadow: 0 40px 70px -30px rgba(44,57,48,.65), inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .device-screen { background: #fff; }
+  .card-hover { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 22px 45px -22px rgba(44,57,48,.45); }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #4A5D4E; outline-offset: 2px; }
+
+  /* Toast */
+  #toast { transition: opacity .3s ease, transform .3s ease; }
+</style>
+</head>
+
+<body class="min-h-screen text-olive antialiased">
+
+<!-- ================= HEADER ================= -->
+<header class="border-b border-sage/15 bg-linen/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <div class="flex items-center gap-3">
+      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-sage text-linen">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 4c-9 0-16 4-16 12 0 1.3.3 2.5.8 3.6C6 14.5 10.5 11 16 10c-4.6 2.2-8 6-9.4 11.2 1.2.5 2.6.8 4 .8 7 0 10-7 9.4-18z"/>
+        </svg>
+      </span>
+      <div>
+        <p class="font-display text-base font-semibold leading-none">Undangan Digital</p>
+        <p class="mt-1 text-[10px] uppercase tracking-[0.28em] text-sage-2">Template Gallery</p>
+      </div>
+    </div>
+    <span class="hidden rounded-full border border-sage/25 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-sage sm:inline-block">
+      2 Template &middot; Single File
+    </span>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="mx-auto max-w-6xl px-5 pb-2 pt-12 sm:px-8 sm:pt-16">
+  <p class="fade-up d1 text-center text-[10px] uppercase tracking-[0.45em] text-gold">Front-End UI/UX Prototype</p>
+  <h1 class="fade-up d2 mt-4 text-center font-display text-4xl leading-tight sm:text-5xl">
+    Pilih &amp; Pratinjau<br class="sm:hidden"> <span class="italic text-sage">Template Undangan</span>
+  </h1>
+  <p class="fade-up d3 mx-auto mt-5 max-w-xl text-center text-[14px] leading-relaxed text-sage-2">
+    Kedua template berjalan penuh di browser tanpa backend — lengkap dengan sampul interaktif,
+    hitung mundur, galeri lightbox, amplop digital, dan buku tamu. Pratinjau di samping dapat
+    langsung digulir seperti membuka di HP.
+  </p>
+</section>
+
+<!-- ================= KONTEN: PILIHAN + PREVIEW ================= -->
+<section class="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1fr_auto] lg:gap-12">
+
+  <!-- ---------- Kolom kiri: daftar template ---------- -->
+  <div class="order-2 space-y-6 lg:order-1">
+
+    <!-- Kontrol nama tamu -->
+    <div class="fade-up d3 rounded-3xl border border-sage/20 bg-linen p-5">
+      <label for="guestInput" class="text-[10px] font-semibold uppercase tracking-[0.25em] text-sage-2">
+        Nama tamu untuk parameter <span class="font-mono normal-case tracking-normal text-sage">?to=</span>
+      </label>
+      <div class="mt-3 flex gap-2">
+        <input id="guestInput" type="text" placeholder="Contoh: Budi Santoso"
+               class="min-w-0 flex-1 rounded-xl border border-sage/20 bg-white px-4 py-3 text-sm text-olive placeholder:text-sage-2/60 focus:border-sage">
+        <button id="btnApplyGuest"
+                class="shrink-0 rounded-xl bg-sage px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-linen transition hover:bg-olive active:scale-95">
+          Terapkan
+        </button>
+      </div>
+      <p class="mt-3 text-[12px] leading-relaxed text-sage-2">
+        Kosongkan untuk menampilkan <span class="font-medium text-sage">"Tamu Undangan"</span>. Nama akan
+        otomatis muncul di kartu sampul kedua template.
+      </p>
+    </div>
+
+    <!-- Template 1 -->
+    <article id="card-1" data-template="1"
+             class="card-hover fade-up d3 relative overflow-hidden rounded-3xl border-2 border-sage/20 bg-linen p-6">
+      <span class="absolute right-5 top-5 rounded-full bg-sage px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-linen opacity-0 transition" data-badge>
+        Aktif
+      </span>
+
+      <p class="text-[10px] uppercase tracking-[0.35em] text-gold">Template 01</p>
+      <h2 class="mt-2 font-display text-2xl font-semibold">Classic Gold Romance</h2>
+      <p class="mt-2 text-[13px] leading-relaxed text-sage-2">
+        Sampul dramatis dengan foto full-screen, ornamen emas, dan tipografi serif klasik.
+        Kesan mewah, hangat, dan formal untuk pernikahan tradisional modern.
+      </p>
+
+      <!-- Palet warna -->
+      <div class="mt-4 flex items-center gap-2">
+        <span class="h-5 w-5 rounded-full ring-1 ring-black/10" style="background:#faf7f2" title="Cream #FAF7F2"></span>
+        <span class="h-5 w-5 rounded-full ring-1 ring-black/10" style="background:#a9834b" title="Gold #A9834B"></span>
+        <span class="h-5 w-5 rounded-full ring-1 ring-black/10" style="background:#1f3a2e" title="Forest #1F3A2E"></span>
+        <span class="ml-2 text-[11px] text-sage-2">Cormorant Garamond &middot; Plus Jakarta Sans</span>
+      </div>
+
+      <!-- Fitur -->
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Cover overlay</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Hitung mundur</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Galeri + lightbox</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Salin rekening</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">RSVP</li>
+      </ul>
+
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <button data-preview="1"
+                class="flex-1 rounded-xl bg-sage px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-linen transition hover:bg-olive active:scale-95">
+          Pratinjau di Sini
+        </button>
+        <a href="template-1.html" target="_blank" rel="noopener"
+           class="flex-1 rounded-xl border border-sage/40 px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-sage transition hover:bg-sage hover:text-linen active:scale-95">
+          Buka Tab Baru
+        </a>
+        <button data-openfull="1" aria-label="Buka layar penuh"
+                class="rounded-xl border border-sage/40 px-4 py-3 text-sage transition hover:bg-sage hover:text-linen active:scale-95">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+
+    <!-- Template 2 -->
+    <article id="card-2" data-template="2"
+             class="card-hover fade-up d4 relative overflow-hidden rounded-3xl border-2 border-sage/20 bg-linen p-6">
+      <span class="absolute right-5 top-5 rounded-full bg-sage px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-linen opacity-0 transition" data-badge>
+        Aktif
+      </span>
+
+      <p class="text-[10px] uppercase tracking-[0.35em] text-gold">Template 02</p>
+      <h2 class="mt-2 font-display text-2xl font-semibold">Modern Editorial Sage</h2>
+      <p class="mt-2 text-[13px] leading-relaxed text-sage-2">
+        Gaya majalah: teks vertikal, foto arch frame &amp; polaroid, ornamen daun sage,
+        galeri masonry asimetris, dan tab kado digital.
+      </p>
+
+      <!-- Palet warna -->
+      <div class="mt-4 flex items-center gap-2">
+        <span class="h-5 w-5 rounded-full ring-1 ring-black/10" style="background:#F9F6F0" title="Linen #F9F6F0"></span>
+        <span class="h-5 w-5 rounded-full ring-1 ring-black/10" style="background:#4A5D4E" title="Sage #4A5D4E"></span>
+        <span class="h-5 w-5 rounded-full ring-1 ring-black/10" style="background:#C5A880" title="Gold #C5A880"></span>
+        <span class="ml-2 text-[11px] text-sage-2">Playfair Display &middot; Plus Jakarta Sans</span>
+      </div>
+
+      <!-- Fitur -->
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Sampul editorial</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Love journey</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Add to Calendar</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Galeri masonry</li>
+        <li class="rounded-full bg-sage/10 px-3 py-1 text-[11px] font-medium text-sage">Tab kado digital</li>
+      </ul>
+
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <button data-preview="2"
+                class="flex-1 rounded-xl bg-sage px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-linen transition hover:bg-olive active:scale-95">
+          Pratinjau di Sini
+        </button>
+        <a href="template-2.html" target="_blank" rel="noopener"
+           class="flex-1 rounded-xl border border-sage/40 px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-sage transition hover:bg-sage hover:text-linen active:scale-95">
+          Buka Tab Baru
+        </a>
+        <button data-openfull="2" aria-label="Buka layar penuh"
+                class="rounded-xl border border-sage/40 px-4 py-3 text-sage transition hover:bg-sage hover:text-linen active:scale-95">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+
+    <!-- Info teknis -->
+    <div class="fade-up d4 rounded-3xl border border-dashed border-sage/30 bg-paper p-5">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-sage-2">Cara menjalankan</p>
+      <ol class="mt-3 space-y-2 text-[13px] leading-relaxed text-sage">
+        <li><span class="font-semibold text-olive">1.</span> Buka file langsung di browser (double-click) atau lewat server lokal.</li>
+        <li><span class="font-semibold text-olive">2.</span> Tambahkan <span class="font-mono text-[12px] text-olive">?to=Nama+Tamu</span> untuk undangan personal.</li>
+        <li><span class="font-semibold text-olive">3.</span> Semua data ucapan tersimpan di memori (tanpa database).</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ---------- Kolom kanan: preview ponsel ---------- -->
+  <div class="order-1 lg:order-2 lg:sticky lg:top-6 lg:self-start">
+    <div class="fade-up d2 mx-auto w-full max-w-[340px]">
+
+      <!-- Toolbar preview -->
+      <div class="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-sage/20 bg-linen px-4 py-3">
+        <div class="min-w-0">
+          <p id="previewLabel" class="truncate font-display text-sm font-semibold">Template 01 — Classic Gold</p>
+          <p id="previewFile" class="truncate font-mono text-[11px] text-sage-2">template-1.html</p>
+        </div>
+        <div class="flex shrink-0 gap-1.5">
+          <button id="btnReload" aria-label="Muat ulang pratinjau"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-sage/25 text-sage transition hover:bg-sage hover:text-linen active:scale-95">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="btnCopyLink" aria-label="Salin tautan"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-sage/25 text-sage transition hover:bg-sage hover:text-linen active:scale-95">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7" stroke-linecap="round"/>
+              <path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bingkai ponsel -->
+      <div class="device relative mx-auto rounded-[2.75rem] p-3">
+        <div class="absolute left-1/2 top-[14px] z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-[#1d271f]"></div>
+        <div class="device-screen relative h-[600px] overflow-hidden rounded-[2rem] sm:h-[660px]">
+          <iframe id="previewFrame"
+                  title="Pratinjau template"
+                  class="h-full w-full border-0"
+                  src="template-1.html"
+                  loading="lazy"></iframe>
+          <!-- indikator memuat -->
+          <div id="frameLoader" class="absolute inset-0 flex items-center justify-center bg-linen transition-opacity duration-500">
+            <div class="flex flex-col items-center gap-3">
+              <span class="h-8 w-8 animate-spin rounded-full border-2 border-sage/25 border-t-sage"></span>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-sage-2">Memuat template…</p>
+            </div>
+          </div>
+        </div>
+        <!-- home indicator -->
+        <div class="mx-auto mt-2 h-1 w-28 rounded-full bg-white/25"></div>
+      </div>
+
+      <p class="mt-4 text-center text-[11px] leading-relaxed text-sage-2">
+        Gulir isi ponsel untuk menelusuri template.
+        <a href="template-1.html" target="_blank" rel="noopener" id="directLink" class="font-semibold text-sage underline decoration-gold underline-offset-2">Buka layar penuh →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-sage px-5 py-10 text-center text-linen sm:px-8">
+  <p class="font-display text-xl italic text-gold">Undangan Pernikahan Digital</p>
+  <div class="mx-auto my-4 h-px w-16 bg-linen/30"></div>
+  <p class="text-[11px] uppercase tracking-[0.3em] text-linen/60">Landing Page Preview &middot; 2 Template</p>
+  <p class="mt-4 text-[11px] text-linen/45">template-1.html &middot; template-2.html &middot; Mobile-first, single-file HTML</p>
+</footer>
+
+<!-- ================= TOAST ================= -->
+<div id="toast"
+     class="pointer-events-none fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 translate-y-4 whitespace-nowrap rounded-full bg-olive px-6 py-3 text-xs font-semibold tracking-wide text-linen opacity-0 shadow-2xl">
+  Tautan disalin!
+</div>
+
+<script>
+/* =========================================================
+   STATE & KONFIGURASI TEMPLATE
+======================================================== */
+const TEMPLATES = {
+  '1': { file: 'template-1.html', label: 'Template 01 — Classic Gold', short: 'Classic Gold Romance' },
+  '2': { file: 'template-2.html', label: 'Template 02 — Editorial Sage', short: 'Modern Editorial Sage' }
+};
+
+const STATE = {
+  active: '1',
+  guestName: ''
+};
+
+const $ = (sel) => document.querySelector(sel);
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast(message) {
+  const toast = $('#toast');
+  toast.textContent = message;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translate(-50%, 0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translate(-50%, 16px)';
+  }, 2200);
+}
+
+/* ---------- Clipboard dengan fallback ---------- */
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* lanjut ke fallback */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* =========================================================
+   MEMBUAT URL PREVIEW (dengan parameter ?to=)
+======================================================== */
+function buildUrl(templateKey) {
+  const base = TEMPLATES[templateKey].file;
+  return STATE.guestName ? base + '?to=' + encodeURIComponent(STATE.guestName) : base;
+}
+
+function buildAbsoluteUrl(templateKey) {
+  try {
+    return new URL(buildUrl(templateKey), window.location.href).href;
+  } catch (e) {
+    return buildUrl(templateKey);
+  }
+}
+
+/* =========================================================
+   MUAT PREVIEW KE IFRAME
+======================================================== */
+function loadPreview(templateKey, { force = false } = {}) {
+  const t = TEMPLATES[templateKey];
+  if (!t) return;
+  if (!force && STATE.active === templateKey && $('#previewFrame').src) return;
+
+  STATE.active = templateKey;
+
+  // Status kartu aktif
+  document.querySelectorAll('[data-template]').forEach((card) => {
+    const active = card.dataset.template === templateKey;
+    card.classList.toggle('border-sage', active);
+    card.classList.toggle('shadow-[0_18px_40px_-24px_rgba(44,57,48,.5)]', active);
+    const badge = card.querySelector('[data-badge]');
+    if (badge) badge.style.opacity = active ? '1' : '0';
+  });
+
+  // Label toolbar
+  $('#previewLabel').textContent = t.label;
+  $('#previewFile').textContent = buildUrl(templateKey);
+  $('#directLink').href = buildUrl(templateKey);
+
+  // Tampilkan loader
+  const loader = $('#frameLoader');
+  loader.style.opacity = '1';
+  loader.style.pointerEvents = 'auto';
+
+  const frame = $('#previewFrame');
+  frame.src = buildUrl(templateKey) + (buildUrl(templateKey).includes('?') ? '&' : '?') + '_=' + Date.now();
+}
+
+/* =========================================================
+   EVENT
+======================================================== */
+function initEvents() {
+  // Tombol pratinjau di kartu
+  document.querySelectorAll('[data-preview]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      loadPreview(btn.dataset.preview, { force: true });
+      if (window.innerWidth < 1024) {
+        document.querySelector('.device').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  // Tombol layar penuh
+  document.querySelectorAll('[data-openfull]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.open(buildUrl(btn.dataset.openfull), '_blank', 'noopener');
+    });
+  });
+
+  // Terapkan nama tamu
+  const applyGuest = () => {
+    STATE.guestName = $('#guestInput').value.trim();
+    loadPreview(STATE.active, { force: true });
+    showToast(STATE.guestName ? 'Nama tamu diterapkan: ' + STATE.guestName : 'Nama tamu dikosongkan');
+  };
+  $('#btnApplyGuest').addEventListener('click', applyGuest);
+  $('#guestInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyGuest(); } });
+
+  // Muat ulang
+  $('#btnReload').addEventListener('click', () => {
+    loadPreview(STATE.active, { force: true });
+    showToast('Pratinjau dimuat ulang');
+  });
+
+  // Salin tautan
+  $('#btnCopyLink').addEventListener('click', async () => {
+    const url = buildAbsoluteUrl(STATE.active);
+    const ok = await copyToClipboard(url);
+    showToast(ok ? 'Tautan disalin!' : 'Gagal menyalin: ' + url);
+  });
+
+  // Sembunyikan loader saat iframe selesai memuat
+  const frame = $('#previewFrame');
+  frame.addEventListener('load', () => {
+    const loader = $('#frameLoader');
+    loader.style.opacity = '0';
+    loader.style.pointerEvents = 'none';
+  });
+
+  // Inisialisasi dari URL halaman ini (?to=&template=)
+  const params = new URLSearchParams(window.location.search);
+  const to = (params.get('to') || '').trim();
+  const tpl = params.get('template');
+  if (to) $('#guestInput').value = to;
+  STATE.guestName = to;
+
+  const initial = (tpl === '2' || tpl === '1') ? tpl : '1';
+  loadPreview(initial, { force: true });
+}
+
+document.addEventListener('DOMContentLoaded', initEvents);
+</script>
+</body>
+</html>
